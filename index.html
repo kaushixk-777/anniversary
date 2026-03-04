@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Alekhya ❤️</title>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+}
+
+/* Center content */
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* Buttons */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+#skipBtn{
+    background:#ff4d88;
+    color:white;
+    position:absolute;
+}
+
+#stayBtn{
+    background:#ff85a2;
+    color:white;
+    display:none;
+    box-shadow:0 0 15px pink;
+}
+
+/* Fade */
+.fade{
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Midnight gradient */
+.midnight{
+    background:linear-gradient(to bottom right,#141e30,#ff6fa5);
+}
+
+/* White section */
+.whiteScene{
+    background:#fff9f9;
+    color:#444;
+}
+
+/* Tulips */
+.tulip{
+    position:absolute;
+    bottom:0;
+    font-size:40px;
+    animation:grow 3s ease forwards;
+    opacity:0;
+}
+
+@keyframes grow{
+    0%{transform:translateY(50px); opacity:0;}
+    100%{transform:translateY(0); opacity:1;}
+}
+
+/* Typing */
+.typing{
+    border-right:2px solid white;
+    white-space:pre-line;
+    display:inline-block;
+    animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+    0%{border-color:white;}
+    50%{border-color:transparent;}
+    100%{border-color:white;}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="center fade" id="scene1">
+    <h1>Hey Alekhya...</h1>
+    <p>Ammu… don’t even think about skipping.</p>
+</div>
+
+<button id="skipBtn">I wanna skip</button>
+<button id="stayBtn" onclick="startPetals()">Fine… I’ll stay, idiot 💖</button>
+
+<script>
+
+let skipBtn = document.getElementById("skipBtn");
+let stayBtn = document.getElementById("stayBtn");
+let tries = 0;
+
+skipBtn.style.top="60%";
+skipBtn.style.left="45%";
+
+skipBtn.addEventListener("mouseover", ()=>{
+    tries++;
+    skipBtn.style.top = Math.random()*70 + "%";
+    skipBtn.style.left = Math.random()*70 + "%";
+
+    if(tries==2) alert("Nice try, baby.");
+    if(tries==3) alert("You really thought?");
+    if(tries==4) alert("My bangaram… seriously?");
+    if(tries>=5){
+        skipBtn.style.display="none";
+        setTimeout(()=>{
+            stayBtn.style.display="block";
+            stayBtn.style.position="absolute";
+            stayBtn.style.top="60%";
+            stayBtn.style.left="42%";
+        },800);
+    }
+});
+
+function startPetals(){
+    document.getElementById("bgMusic").play();
+    document.body.innerHTML="";
+    document.body.className="midnight";
+    
+    // Petal sweep
+    for(let i=0;i<40;i++){
+        let petal=document.createElement("div");
+        petal.innerHTML="🌸";
+        petal.style.position="absolute";
+        petal.style.fontSize="30px";
+        petal.style.left=Math.random()*100+"vw";
+        petal.style.top=Math.random()*100+"vh";
+        petal.style.opacity=0.7;
+        petal.style.transition="2s ease";
+        document.body.appendChild(petal);
+    }
+
+    setTimeout(showMidnight,2000);
+}
+
+function showMidnight(){
+    document.body.innerHTML="<div class='center fade'><h1>It’s almost midnight.</h1><p>And before you say anything…<br><br><b>No. I’m not sleeping this time, baby.</b></p><button onclick='whiteScene()'>Okay… I’m impressed 💋</button></div>";
+}
+
+function whiteScene(){
+    document.body.innerHTML="";
+    document.body.className="whiteScene";
+
+    let container=document.createElement("div");
+    container.className="center fade";
+    container.innerHTML="<p>Days with my favorite human</p><h1 id='counter'>1</h1>";
+    document.body.appendChild(container);
+
+    let count=1;
+    let interval=setInterval(()=>{
+        count++;
+        document.getElementById("counter").innerText=count;
+        if(count>=365){
+            clearInterval(interval);
+            bloomTulips();
+        }
+    },15);
+}
+
+function bloomTulips(){
+    for(let i=0;i<20;i++){
+        let tulip=document.createElement("div");
+        tulip.className="tulip";
+        tulip.innerHTML= i%2==0 ? "🌷" : "🌸";
+        tulip.style.left=Math.random()*100+"vw";
+        document.body.appendChild(tulip);
+    }
+
+    setTimeout(showTyping,3000);
+}
+
+function showTyping(){
+    document.body.innerHTML="";
+    document.body.className="midnight";
+
+    let text=`Booting anniversary protocol...\n
+Scanning for the prettiest girl alive...\n
+Match found.\n
+Name: Alekhya\n
+Alias: Ammu / Baby / Sweetheart / My Bangaram\n
+Threat Level: Steals my sleep.\n
+Secondary Threat: Controls me with one eye movement.\n
+Danger Rating: Extremely addictive.\n
+Status: 365 days later… still choosing her.`;
+
+    let div=document.createElement("div");
+    div.className="center typing";
+    document.body.appendChild(div);
+
+    let i=0;
+    function type(){
+        if(i<text.length){
+            div.innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(type,30);
+        }
+    }
+    type();
+}
+
+</script>
+</body>
+</html>
